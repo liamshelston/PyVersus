@@ -82,7 +82,7 @@ class PlayerMask(pygame.sprite.Sprite):
     '''Mask sprite to overlay an image onto your player client side'''
     def __init__(self, x, y):
         pygame.sprite.Sprite.__init__(self)
-        self.image = pygame.image.load("player.png")
+        self.image = pygame.image.load("../assets/player.png")
         self.rect = self.image.get_rect()
         self.rect.x = x
         self.rect.y = y
@@ -108,7 +108,7 @@ class StatLabel(pygame.sprite.Sprite):
         self.text = message
         self.center = x_y_center
         self.color = color  
-                 
+
     def draw(self, win):
         '''Render and center the label text on each Refresh.'''
         self.image = self.font.render(self.text, 1, (0, 0, 0))
@@ -143,7 +143,7 @@ class LivesLabel(pygame.sprite.Sprite):
         self.font = pygame.font.SysFont("Arial", 50)
         self.center = x_y_center
         self.lives = lives
-                 
+
     def draw(self, win, lives):
         '''Render and center the label text on each Refresh.'''
         self.image = self.font.render(str(self.lives), 1, (0, 0, 0))

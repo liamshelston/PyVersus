@@ -16,10 +16,10 @@ import pygame
 import pygame.freetype
 
 # Importing the network file to control sending and receiving information
-import network
+import network as network
 
 # Importing the sprites file to give access to all various sprites classes
-import sprites
+import sprites as sprites
 
 # Importing the pygame_gui module for UI design
 import pygame_gui
@@ -50,12 +50,12 @@ pygame.display.set_caption("client.mpgame")
 # Entities
 
 # Loading the music files, setting the volume and playing menu music on loop
-pygame.mixer.music.load("menumusic.ogg")
+pygame.mixer.music.load("../assets/menumusic.ogg")
 pygame.mixer.music.set_volume(0.5)
 pygame.mixer.music.play(-1)
-goSound = pygame.mixer.Sound("go.wav")
+goSound = pygame.mixer.Sound("../assets/go.wav")
 goSound.set_volume(0.5)
-coinSound = pygame.mixer.Sound("coin.wav")
+coinSound = pygame.mixer.Sound("../assets/coin.wav")
 coinSound.set_volume(0.3)
 coinSound.play()
 
@@ -69,13 +69,13 @@ playerMasks = [sprites.PlayerMask(1640, 200), sprites.PlayerMask(120, 200)]
 # Defining the custom font used in the buttons
 custom_font = pygame.font.Font(None, 36)
 # Background image
-background = pygame.image.load("gameimg.png")
+background = pygame.image.load("../assets/gameimg.png")
 # Platform sprites
-platform_main = sprites.Platform(120, 800, 1600, 50, "groundmain.png", "main")
-platform_high_1 = sprites.Platform(400, 610, 370, 25, "groundhigh.png", "high")
-platform_high_2 = sprites.Platform(1000, 610, 370, 25, "groundhigh.png", "high")
-platform_high_3 = sprites.Platform(1300, 430, 370, 25, "groundhigh.png", "high")
-platform_high_4 = sprites.Platform(200, 430, 370, 25, "groundhigh.png", "high")
+platform_main = sprites.Platform(120, 800, 1600, 50, "../assets/groundmain.png", "main")
+platform_high_1 = sprites.Platform(400, 610, 370, 25, "../assets/groundhigh.png", "high")
+platform_high_2 = sprites.Platform(1000, 610, 370, 25, "../assets/groundhigh.png", "high")
+platform_high_3 = sprites.Platform(1300, 430, 370, 25, "../assets/groundhigh.png", "high")
+platform_high_4 = sprites.Platform(200, 430, 370, 25, "../assets/groundhigh.png", "high")
 # Label sprites
 livesLabel = sprites.StatLabel("Lives: ", (90, 25), (200, 0, 20))
 livesNumberLabel = sprites.LivesLabel(lives, (200, 25))
@@ -88,12 +88,12 @@ def mainMenu():
     """This function controls all functions and objects in the main menu of the games"""
 
     # Loads and scales the background for the menu
-    background = pygame.image.load("menuimg.png")
+    background = pygame.image.load("../assets/menuimg.png")
     background = pygame.transform.scale(background, (1920, 1080))
     background = background.convert()
 
     # Defining the manager for pygame_gui as well as attaching a json stylesheet file
-    manager = pygame_gui.UIManager((1920, 1080), "theme.json")
+    manager = pygame_gui.UIManager((1920, 1080), "../assets/theme.json")
 
     # Defining the size and ids for all the buttons on the main menu
 

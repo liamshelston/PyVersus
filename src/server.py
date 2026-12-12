@@ -5,14 +5,14 @@ import socket
 # Importing threads to start a thread to handle either player's data
 import _thread
 # Importing sprites to handle player position calculations server side
-import sprites
+import src.sprites as sprites
 # Importing pickle to serialize objects so that entire classes can be sent across the network
 import pickle 
 # Importing sys to kill the server when too many players join-
 import sys 
 
 # Defines the server and port and then globalizes the currentPlayer variable
-server = ""
+server = "10.17.59.99"
 port = 5555
 global currentPlayer
 
